@@ -1,349 +1,283 @@
-# Денис Миско
+# Denis Misko
 
-Использую AI в работе и в собственных продуктах. С командой агентов создаю инструменты под конкретные задачи и автоматизирую целые процессы. В GeoConsult агенты исследуют рынок и проверяют, окупится ли точка. В «Былинах» они помогают создавать игровой контент. С Edge Push агент прошёл весь путь до публикации в RuStore. На примере шести проектов показываю, как принимаю продуктовые решения и проверяю их на практике.
+**English** · [Русский](README.ru.md) · [Telegram](https://t.me/tywebo) · [X](https://x.com/tyweboz) · [Changelog](CHANGELOG.md)
 
-[Telegram @tywebo](https://t.me/tywebo) · [X @tyweboz](https://x.com/tyweboz) · [Журнал изменений](CHANGELOG.md)
+I use AI in my day-to-day work and build products with a team of agents. I design the tools and workflows they use to research markets, test game mechanics and ship software.
 
-| [![Adaptive Agent Harness. Автономная разработка продуктов командой AI‑агентов](assets/lab-cover.jpg)](#adaptive-agent-harness) | [![Agent Control Plane. Команды AI‑агентов работают на одной доске](assets/plane-cover.jpg)](#agent-control-plane) |
+In GeoConsult, I tested whether a proposed venue could fit enough paying families into peak hours to justify a lease. In Byliny, I tested how much a player’s choice of heroes affects their chances of winning. For Edge Push, an agent handled the entire store release of my first Android app.
+
+| [![Adaptive Agent Harness. How much product development can I delegate?](assets/en/lab-cover.jpg)](#adaptive-agent-harness) | [![Agent Control Plane. One board for multiple teams of AI agents](assets/en/plane-cover.jpg)](#agent-control-plane) |
 | :--- | :--- |
-| [Adaptive Agent Harness](#adaptive-agent-harness) · [Код](https://github.com/tywebo/adaptive-agent-harness) | [Agent Control Plane](#agent-control-plane) |
-| [![GeoConsult. Где открыть свой бизнес и что открыть по этому адресу](assets/geo-cover.jpg)](#geoconsult) | [![Былины. Герои сказок и русской классики в одной дружине](assets/game-cover.jpg)](#былины) |
-| [GeoConsult](#geoconsult) | [Былины](#былины) |
-| [![Трейдбот. Автономная торговля по цене и объёму сделок](assets/trade-cover.jpg)](#трейдбот) | [![Edge Push. Android · RuStore](assets/edge-cover.jpg)](#edge-push) |
-| [Трейдбот](#трейдбот) | [Edge Push](#edge-push) |
+| [Adaptive Agent Harness](#adaptive-agent-harness) · [Code](https://github.com/tywebo/adaptive-agent-harness) | [Agent Control Plane](#agent-control-plane) |
+| [![GeoConsult. Can this business break even at this location?](assets/en/geo-cover.jpg)](#geoconsult) | [![Byliny. Build a deck by pairing heroes from Slavic folklore](assets/en/game-cover.jpg)](#byliny) |
+| [GeoConsult](#geoconsult) | [Byliny](#byliny) |
+| [![Trading Bot. Testing a trading system across asset classes](assets/en/trade-cover.jpg)](#trading-bot) | [![Edge Push. Android · RuStore](assets/en/edge-cover.jpg)](#edge-push) |
+| [Trading Bot](#trading-bot) | [Edge Push](#edge-push) |
 
 ## Adaptive Agent Harness
 
-**Какую часть разработки я могу доверить AI‑команде**
+### How much product development can I delegate?
 
-Сейчас я сам решаю, для кого делать продукт, что в нём главное и стоит ли развивать идею дальше. Агенты помогают разобраться в деталях, предлагают варианты и отвечают за конкретные задачи. Я хочу постепенно передать команде и более сложную работу, вплоть до самостоятельного развития продукта в рамках заданной цели.
+I want to give a team of agents a product goal and the authority to pursue it. The team would research the problem, ship a solution, measure what changed and decide what to try next. Today I choose the audience, the priorities and whether to keep investing.
 
-Чем больше задач идут параллельно, тем чаще мне приходится сводить решения из разных обсуждений, объяснять уже принятый выбор и проверять работу на стыке специальностей. Для этого я разрабатываю Harness. Он задаёт правила совместной работы агентов, даёт им инструменты и доступ к истории проекта. Сейчас я использую его в Codex.
+The limit I keep running into is my own time. Six agents can finish six assignments in parallel. If I have to reconstruct the decisions behind each one and catch every disagreement between them, all six end up waiting for me.
 
-| Кто участвует | За что отвечает сегодня |
+Harness is how I organize that work in Codex. One lead agent owns the outcome of an assignment. The lead checks earlier decisions, brings in specialists and integrates their work into a single version. An independent reviewer starts from the original request and tries to use the result. Anything the reviewer has to supply is work the team has left to me.
+
+### How the team forms
+
+I keep a library of **56 roles across seven disciplines**. The lead can use a specialist’s method directly or ask another agent for an independent judgment. Each role has a guide to the decisions it handles, the conditions under which its methods work and the tools to apply them.
+
+| Discipline | A decision the team needs to make |
 | --- | --- |
-| Я | Выбираю продуктовую гипотезу и критерии успеха. Решаю, какими свойствами продукта можно пожертвовать ради других. |
-| Ведущий агент | Отвечает за порученную задачу целиком. Находит принятые решения, привлекает специалистов, собирает их работу в одну версию и проверяет её. |
-| Специалисты | Выбирают метод, оспаривают предположения и передают следующему исполнителю результат, основания и ограничения. |
-| Независимый проверяющий | Берёт исходное поручение и пробует воспользоваться результатом. Показывает, какую часть работы пришлось бы доделать мне. |
+| Product and research | Which customer problem is worth testing? |
+| Growth and commercial strategy | Who would pay, and under what conditions would the economics work? |
+| Design and customer experience | Can someone complete the intended action unaided? |
+| Data and domain expertise | Which observations are comparable, and how far can we take the conclusion? |
+| Engineering and release | How do we ship a change while preserving existing behavior? |
+| AI, knowledge and evaluation | What must the model know when it makes a decision, and how can we test it? |
+| Harness development | Where did information get lost, and is the fix worth the cost? |
 
-**56 профессиональных ролей в семи направлениях**
+### What survives a handoff
 
-Ведущий может сам воспользоваться навыком специалиста. Когда нужны независимые решения, он подключает других агентов. Команда собирается под конкретный вопрос. За изменения в одной рабочей версии отвечает один исполнитель.
+Project memory holds the current version, source material, decisions and open questions. Each professional role keeps methods that might transfer across products. Shared rules govern handoffs, independent review and decisions that require my input.
 
-| Направление | Какие решения принимают специалисты |
+I use three feedback loops to change how the next agent works.
+
+- **External research.** A specialist finds a method, checks where it applies and tests it against our approach on the same tasks.
+- **Retrospectives.** We study successful work too. If a specialist repeatedly reconstructs a missing assumption, the lead should include it in the next handoff.
+- **Incidents.** We trace rework back to the first decision that caused it, change the method, tool or handoff, then replay the task. Material fixes get an independent review.
+
+In **GeoConsult**, an analyst can challenge a request for a revenue forecast. When demand is unknown, the analyst uses prices and costs to calculate how many paying customers the business needs to break even, then asks whether the location could attract them. The numbers stay with that site. The distinction between capacity and demand belongs in the analyst’s guide. I also test the method on a business with actual sales, where substituting a theoretical estimate would make the answer worse.
+
+In **Byliny**, I use a common product thread and six working threads for engineering, game design and balance, content, economy, growth and support, and interface design. When a hero’s ability changes, the designer specifies one turn where the effect should trigger and another where it should leave the outcome alone. Engineering tests both. The content team updates the cards against that version of the rule. In the playable build, we check whether a player can predict the outcome from the card.
+
+### How I measure autonomy
+
+My dashboard separates individual agent runs from the assignment a person actually needed completed.
+
+| Question | What I track |
 | --- | --- |
-| Продукт и исследования | Какую проблему стоит решать и как проверить, что она существует |
-| Коммерция и рост | За что будут платить и при каких условиях сходится экономика |
-| Клиентский опыт и дизайн | Как человек разберётся в продукте и выполнит нужное действие |
-| Данные и экспертиза | Какие данные можно сравнивать и где заканчиваются основания для вывода |
-| Инженерия и выпуск | Как устроить систему, проверить её и выпустить изменения |
-| AI, знания и оценка | Что должна знать модель в момент решения и как проверить качество её работы |
-| Развитие Harness | Где команда теряет информацию, как меняются методы и во что обходится результат |
+| Can I use the first version? | Confirmed usable first versions divided by all first versions delivered. I count missing deliveries separately. |
+| Who catches mistakes? | Who first spotted the defect. A result with no feedback stays unclassified. |
+| Did the fix hold? | How often a revision comes back with the same defect. |
+| What did a usable result cost? | My interventions, elapsed time and token use across agents, reviews and retries, compared across work of similar difficulty and quality. |
 
-У каждой роли есть справочник решений. В нём агент ищет похожую ситуацию, проверяет, подходит ли метод, и получает нужные для работы материалы — от примера расчёта до программы для испытаний.
+### Why I kept v2
 
-**Три уровня памяти команды**
+An agent could find a requirement, then drop it while simplifying a calculation or passing work to another role. I built v3 to test whether agents could spot that risk and choose a useful check without a hint from me.
 
-Когда я подключаю нового специалиста, ему нужны и решения по продукту, и опыт коллег. Для них в Harness разные места.
+In my first pilot the baseline passed every task. That left no room to measure improvement. I switched to real assignments with their original inputs and compared the versions on fresh tasks.
 
-| Уровень | Что получает агент |
-| --- | --- |
-| Проект | Актуальную версию, историю выбора между вариантами, исходные материалы и открытые вопросы. Видно, какие решения уже приняты и кем. |
-| Профессиональная роль | Методы, инструменты и опыт других проектов. Специалист проверяет, годится ли метод в новых условиях. |
-| Общие правила | Принципы совместной работы во всех проектах. Кто отвечает за результат, когда нужна независимая проверка и какие решения остаются за мной. |
+![On six fresh tasks, v2 passed six and v3 passed five. One grading decision could turn the result into a tie.](assets/en/harness.png)
 
-В собственных продуктах я веду обсуждения в нескольких чатах. Чтобы продолжить работу, агент восстанавливает решения по обсуждениям, документам и текущей версии продукта.
+On six fresh tasks, v2 passed all six and the full v3 passed five. The reviewer expected an extra explanation in one short answer. Accepting the shorter answer would tie the scores. Neither reading gave me a reason to switch. I want a team that handles more new work without losing capabilities or increasing the cost per usable result.
 
-**Три петли обучения**
+I can delegate research, implementation and testing of a specific change today. Before I hand over a larger part of development, I want to see the team catch more of the mistakes between disciplines on its own.
 
-Я хочу, чтобы при той же базовой модели следующий агент мог самостоятельно принять более точное решение. Для этого меняю то, чем он пользуется в работе.
-
-| Откуда берём опыт | Как он меняет работу команды |
-| --- | --- |
-| Внешние практики | Агент ищет методы в исследованиях и отраслевых разборах. Специалист проверяет их ограничения, сравнивает со своим подходом на наших задачах и решает, что взять в работу. |
-| Собственный опыт | На ретроспективе специалисты разбирают удачные решения и работу на стыках. Сохраняют воспроизводимый приём в справочнике роли или меняют то, что передают друг другу. |
-| Инциденты | Команда восстанавливает первое решение, из-за которого получателю пришлось переделывать работу. Исправляет метод, инструмент или передачу и повторяет задачу. Существенные исправления проходят независимую проверку. |
-
-**GeoConsult. Как аналитик меняет постановку задачи**
-
-В этом продукте я связал исследование района, расчёт экономики и проверку рекомендации. Пока одни агенты изучают конкурентов и поведение покупателей, другие собирают затраты и ограничения помещения. Обе группы могут закончить работу, а оснований прогнозировать выручку по‑прежнему не будет.
-
-Аналитик в таком случае оспаривает сам запрос на прогноз. Он рассчитывает, сколько платящих клиентов нужно для покрытия расходов, и передаёт исследователю вопрос о достижимости этого порога. Так предприниматель узнаёт, какое предположение нужно проверить до аренды.
-
-В проекте останутся цифры конкретной точки. В справочнике аналитика — способ отличить вместимость от спроса. Проверяю этот приём и на бизнесе с известной загрузкой. Там агент должен взять фактические продажи, иначе новое правило только помешает.
-
-**«Былины». Как шесть команд меняют одну игру**
-
-В общем чате по продукту я решаю с агентами, какой опыт получит игрок. Шесть рабочих чатов ведут движок, геймдизайн и баланс, контент, экономику, продвижение и поддержку, интерфейс. У каждого направления свой порядок работы. Чтобы свести изменения в одну сборку, команды договариваются о том, что игрок увидит и сможет сделать.
-
-При изменении способности геймдизайнер описывает два хода. В одном новый эффект должен сработать, в другом исход должен остаться прежним. Разработчик проверяет оба хода в движке. Команда контента получает версию правила и обновляет затронутые карты. По итоговой сборке проверяем, сумеет ли игрок предсказать исход по тексту карты. Если карточка обещает больше, чем делает герой, у нас есть конкретный ход для разбора.
-
-**Как я измеряю самостоятельность команды**
-
-На дашборде качества я сравниваю запуски агентов и поручения целиком. По запускам видно, ответили ли агенты. По поручениям — получил ли я то, ради чего начал работу, и сколько раз мне пришлось вмешаться.
-
-| Вопрос | Что считаю и какое решение принимаю |
-| --- | --- |
-| Могу ли я сразу использовать результат? | Считаю долю подтверждённо пригодных первых версий среди всех предъявленных первых версий. Отдельно вижу поручения, по которым ничего не получил. |
-| Кто обнаруживает ошибки? | У каждой версии различаю подтверждённый дефект, подтверждённую пригодность и неизвестный исход. Если ошибки первым замечаю я, проверяю, по каким источникам команда принимала работу. Молчание владельца оставляю в неизвестных. |
-| Помогло ли исправление? | Смотрю, сколько исправленных версий вернулось с той же ошибкой. При повторе возвращаюсь к решению, которое принял исполнитель, и к данным, которые он тогда видел. |
-| Сколько стоит результат? | Сопоставляю своё участие, время до пригодной версии и расход токенов всех агентов, включая проверки и повторные попытки. Сравниваю задачи сходной сложности при сопоставимом качестве. |
-
-**Зачем понадобилась третья версия**
-
-У команд есть доступ к истории проекта, но даже найденное условие может потеряться при упрощении расчёта или передаче задачи. Если я каждый раз сам указываю, какую проверку пропустили, за выбор метода по‑прежнему отвечаю я. В v3 проверяю, сможет ли агент сам распознать такое место, обратиться к опыту специалиста и применить нужную проверку без подсказки.
-
-![Первый пилот. Одна модель решила шесть задач в четырёх режимах. Другой экземпляр той же модели проверил ответы вслепую. Уже в базовом режиме прошли все шесть.](assets/harness.png)
-
-В первом пилоте даже базовый режим справился со всеми заданиями. На таком наборе невозможно было увидеть, помогает ли Harness получить больше пригодных результатов. Поэтому дальше я сравнивал версии на реальных задачах с их исходными материалами.
-
-Для перехода на v3 мне нужно получать больше пригодных результатов без потерь в уже решённых задачах и роста затрат на успех. В сравнении 16 декабря v2 прошла шесть свежих задач из шести, полная v3 — пять. В коротком ответе проверяющий ожидал дополнительное объяснение. Если счесть его необязательным, получается ничья.
-
-**Где проходит граница делегирования**
-
-Я оставил в работе v2. В обеих версиях агент мог найти важное условие в исходниках и потерять его по дороге в готовый результат. Это ограничивает и то, сколько параллельных работ я могу вести. Если последнее сравнение с замыслом каждый раз приходится делать мне, с каждой новой командой растёт очередь на мою проверку.
-
-Сейчас я могу поручить агентам исследование, реализацию и проверку конкретного изменения. За мной остаются выбор проблемы, приоритеты и решение, стоит ли вкладываться в продукт дальше. Расширять самостоятельность команды имеет смысл, когда она сама замечает потерянные условия до передачи работы мне. Поэтому, прежде чем поручить агентам более крупный участок работы, я смотрю, сколько решений на стыке специальностей они приняли без моей подсказки и сколько пришлось переделать.
-
-[Код и эксперименты Adaptive Agent Harness](https://github.com/tywebo/adaptive-agent-harness). В репозитории я разобрал, как устроена команда, чему она учится на своих ошибках и почему после испытаний v3 я оставил в работе v2. Часть механизмов обеих версий можно запустить локально без модели.
+[Code and experiments](https://github.com/tywebo/adaptive-agent-harness) · The repository includes selected modules from both versions, an offline demo and a write-up of the experiments behind the decision.
 
 ## Agent Control Plane
 
-**Рабочее место для руководителя AI‑команд**
+### Where is the team waiting for me?
 
-Я задумал Agent Control Plane как самостоятельный продукт для управления несколькими командами AI‑агентов. У него своя система запуска агентов и общая доска. Руководитель видит, кто принял работу, на каком этапе она остановилась и чьего решения ждёт команда.
+I designed Agent Control Plane (ACP) as a browser workspace for managing several AI teams remotely. I wanted to choose a model for each agent, including open models, and run the teams without installing Codex or Claude Code on my computer. The pilot focused on delegation, handoffs and decisions that stall work.
 
-Я хотел управлять ими удалённо из браузера без Codex или Claude Code на своём компьютере и выбирать модель для каждого агента, включая модели с открытым кодом. В пилоте сосредоточился на том, как поручить работу, передать её следующему специалисту и понять, где без меня она остановится.
+![A work item spans assignments. Each assignment can take several runs. The handoff records who acts next and which inputs they need.](assets/en/acp.png)
 
-![Шесть ролей в пилоте ACP. В команде есть менеджер продукта, технический руководитель, дизайнер, специалист по клиентскому опыту, аналитик и редактор.](assets/acp.png)
+### One card keeps the entire history
 
-**Одна карточка, несколько исполнителей**
+A card represents one outcome. Specialists receive assignments under it, and each assignment can take several runs. A retry or a change of owner preserves the history. The status shows who has the work. A checklist can show that the research is complete while source verification is still open.
 
-Одна карточка на доске объединяет задания разных специалистов. Каждое задание агент может выполнять за несколько запусков. Я разделил эти три уровня, чтобы смена исполнителя или повторная попытка не обнуляли историю работы.
+Each agent has a project role and a model provider. A handoff names the next role, the output, the required inputs and the condition for continuing. With automatic handoffs enabled, ACP finds the matching agent and records the new run and the completed handoff together. If the worker restarts and reads the event log again, the same handoff cannot start a second copy of the job.
 
-В пилоте у агента есть роль в проекте и подключение к провайдеру модели. Когда агент закончил свою часть, он указывает, кому передаёт результат, что именно подготовил, какие данные обязательны и при каком условии продолжать работу.
+I designed the knowledge base so another team could find a decision by subject months later without knowing the original card number or author. [See the six roles in the pilot](assets/acp.png).
 
-Когда автоматическая передача включена, ACP находит в проекте агента с нужной ролью. Создание следующего запуска и отметку о том, что передача обработана, система записывает вместе. Если обработчик перезапустится и снова прочитает журнал, он увидит, на какой передаче остановился. Так одна передача не запускает одну и ту же работу дважды.
+### The dashboard changes what I do next
 
-**Что видно из карточки**
+The dashboard counts a card once, on its first arrival at each stage. The history keeps every return and retry.
 
-Статус отвечает на вопрос, у кого сейчас работа. Чек‑лист показывает, что именно осталось сделать. Например, агент уже подготовил исследование, но для приёмки ещё нужно проверить источники. На доске руководитель видит этап проверки, в карточке — незакрытый пункт и результат, с которым предстоит работать.
-
-Базу знаний я проектировал как общую библиотеку. Из задачи удобно открыть материалы, на которых основано решение. Когда через месяц другой команде понадобится само решение, она сможет найти его по теме, даже если не знает номера задачи и имени исполнителя.
-
-**Где команда теряет время**
-
-Дашборд восстанавливает путь карточки по событиям. Для каждого этапа он берёт первое попадание на него. Если работу вернули исполнителю трижды, на графике это по-прежнему одна карточка. Повторные запуски видны в её истории и расходах.
-
-| Переход на доске | Что я проверяю |
+| Delay | What I check |
 | --- | --- |
-| Из очереди к назначению | Есть ли в проекте нужный специалист и можно ли ему передать работу |
-| От назначения до запуска | Получил ли агент доступ к модели и свободное место для запуска |
-| От запуска до ответа | Что вернул агент и понадобилось ли ему уточнение |
-| От ответа до приёмки | Ждёт ли команда решения проверяющего или ответа на вопрос |
+| Queue to assignment | Does the project have an agent with the right role? |
+| Assignment to first run | Does the agent have model access and an available slot? |
+| Run to response | Did it return work or ask a question? |
+| Response to acceptance | Does the team need a reviewer or a missing input? |
 
-Если карточки скапливаются перед приёмкой, я открываю их и разделяю два случая. У готовой работы ищу, кто может её принять. Если агент задал вопрос, возвращаю ему недостающие данные. Ещё один исполнитель в обоих случаях будет ждать вместе с остальными.
+A backlog of work awaiting review can look like a staffing shortage. If the team has a question for me, another agent will just join the queue.
 
-**Во что обошёлся принятый результат**
+ACP links every run back to its card and applies the model’s rate to provider-reported usage. Missing prices or usage remain unknown. The period is determined by the outcome date, so yesterday’s failed attempt counts toward today’s accepted result. The dashboard separates median costs for accepted, cancelled, failed and long-blocked work, suppressing medians for groups smaller than three.
 
-Чтобы сравнить команды, я считаю стоимость всей карточки. ACP находит запуски через задания, берёт расход токенов из ответа провайдера и применяет тариф конкретной модели. Если у запуска нет данных о расходе или цене, его стоимость неизвестна.
+A cheaper model can make a completed assignment more expensive if it generates more rework. Before switching a team, I check the handoff where the extra attempts started.
 
-Дашборд отдельно показывает медианную стоимость принятой работы и задач, которые отменили, не смогли выполнить или надолго заблокировали. Если в группе меньше трёх задач, медиану не показываем. В расчёт за период попадают все попытки по карточке, исход которой пришёлся на этот период. Поэтому в стоимость сегодняшнего результата входит и вчерашний неудачный запуск.
+### What I kept using
 
-Так можно заметить, что отдельный запуск стал дешевле, а принятый результат обходится дороже. Прежде чем менять модель всей команде, я посмотрю, на каком переходе участились возвраты и что агент получал от предыдущего исполнителя.
+I spent most of my time in Claude Code Desktop. I still ran some work through ACP Flow. ACP served as an MCP server, so agents could create a card, hand off a stage, attach an output and record acceptance from the chat.
 
-**Почему я продолжил пользоваться ACP из Claude Code**
-
-В повседневной работе я чаще общался с агентами в Claude Code Desktop. Открывать для этого ещё и доску было незачем. При этом часть задач я продолжал вести через ACP Flow. ACP работал как MCP‑сервер — через него агент прямо из чата мог создать карточку, передать этап другому исполнителю, приложить результат и записать решение о приёмке.
-
-Так я разделил два вопроса. Для координации мне нужны история задачи и правила передачи независимо от того, где я общаюсь с агентами. Эти правила я развиваю и в Harness. А ценность отдельного рабочего места для руководителя зависит от того, какие решения ему удобнее принимать сразу по нескольким командам. Мой опыт работы через MCP объясняет пользу общей системы задач, но спрос на отдельный интерфейс ещё предстоит проверить.
+That experience gave me a reason to keep the coordination layer and develop the same principles in Harness. A separate management interface still has to earn its place by helping someone make decisions across teams.
 
 ## GeoConsult
 
-**Где открыть бизнес и что открыть по этому адресу**
+### Should I sign this lease?
 
-Для первой офлайн‑точки предприниматель выбирает сразу две вещи — что продавать и где. Удачный формат может не окупиться в конкретном помещении.
+A founder opening a first location has two decisions to make. Which business fits this site? Which site fits the business? I designed GeoConsult to connect neighborhood research to operating costs, capacity and the hours customers can actually attend.
 
-Я спроектировал GeoConsult так, чтобы перед арендой можно было разделить эти решения. Сервис связывает исследование района с экономикой точки. В отчёте видно, за счёт каких покупателей бизнес мог бы покрывать расходы, какое ограничение этому мешает и что ещё можно изменить. В калькуляторе предприниматель может изменить условия аренды, вместимость и распределение спроса по часам.
+I mapped 51 jobs a founder faces, from choosing a concept to deciding whether to keep a location open. I focused the product on the point before a lease commits the founder to fixed costs.
 
-![Калькулятор из отчёта. Предприниматель может менять параметры помещения и проверять, при каких условиях точка окупит текущие расходы.](assets/geo.png)
-
-**Карта работ предпринимателя**
-
-Для первой офлайн‑точки я составил карту из 51 работы. На ней связаны выбор концепции, поиск места, подготовка к открытию, работа точки и решение о том, стоит ли продолжать дело. Это модель решений предпринимателя. В самом сервисе я сосредоточился на выборе бизнеса и адреса.
-
-У идеи без адреса, помещения без арендатора и готовой пары «бизнес плюс адрес» разные причины для отказа. Если выбор ещё открыт, полезно сравнить несколько вариантов на одних условиях. Если выбор уже сделан, важнее выяснить, при каком изменении он перестанет окупаться. Из этого разделения получились три сценария исследования. В прототипе я связал все этапы исследования для случая, когда уже выбраны и бизнес, и адрес.
-
-| Что уже есть | Как строится исследование |
+| Starting point | What the research should resolve |
 | --- | --- |
-| Идея без адреса | Выясняем, кто может стать покупателем и как он решает свою задачу сейчас. Выбираем, какое предположение о спросе проверить первым. |
-| Бизнес и конкретное помещение | Полная проверка связывает окружение точки, конкурентов и опыт покупателей с ценами, вместимостью и затратами. Результат показывает, при каких условиях имеет смысл рассматривать этот адрес. |
-| Помещение без идеи | Фиксируем границы района и возможности помещения. Сопоставляем разные форматы бизнеса по признакам спроса и доступным альтернативам. Для каждого ищем основания его исключить. |
+| A business idea | Who might buy, what they do today and which demand assumption to test first |
+| A vacant property | Which formats fit the catchment area and what would rule each one out |
+| A business and a specific site | Whether enough customers can buy at the proposed price and fit into the available schedule |
 
-**Как из вопроса о бизнесе получается план поиска**
+The prototype covers the full research and review process for the third case. The calculator in the report lets the founder change rent, capacity and peak demand. [See the calculator screenshot](assets/geo.png).
 
-Я разделил исследование на связанные этапы. Сначала сервис фиксирует, что предприниматель готов менять. Затем агенты параллельно изучают район, спрос, конкурентов и затраты на открытие. Для каждого утверждения они сохраняют источник и условия, при которых оно справедливо. Отдельный расчёт связывает число потенциальных клиентов, цены, расписание и расходы.
+### How the research changes the model
 
-У предпринимателя и его клиента разные карты работ. Первая определяет решение об инвестициях. Вторая расширяет поиск за пределы одной рубрики в справочнике. Что уже делает покупатель, куда ездит, с чем совмещает визит? Один сосед может предлагать ту же услугу, другой — бороться за свободный час покупателя, третий — приводить клиентов.
+I mapped the customer’s choices separately from the founder’s. A neighboring business might compete for the same hour of a parent’s day, complement a visit or already offer the service under another name.
 
-По OpenStreetMap сервис группирует организации по времени в пути. Агенты сверяют филиалы по Яндекс Картам, сайтам, прайсам и страницам записи. У нескольких карточек может оказаться один адрес и две вывески разных лет. Сервис сохраняет расхождения для проверки, чтобы не посчитать точку дважды.
+Agents group nearby businesses by travel time using OpenStreetMap. They cross-check map listings against Yandex Maps, business websites, price lists and booking pages. Reviews help explain why people return or drop out. Public construction records show how many homes have been completed. I model occupancy separately. Listings on Avito and business marketplaces give asking prices for space and equipment. An asking price is only one input to the cost model.
 
-На Авито и площадках продажи бизнеса агенты ищут помещения, оборудование и готовые точки. В открытых данных о застройке проверяют, сколько жилья уже сдано. Объявление даёт цену предложения, отзыв — причину выбора или отказа. Чтобы оценить число покупателей, нужны отдельные основания.
+Each conclusion links to its sources and a calculation version. If two listings turn out to be one venue, the system reopens the competition analysis and the conclusions that depend on it. Travel times stay valid. A change in the number of occupied buildings forces a new audience estimate. The revised recommendation stays under review until those dependencies have been checked.
 
-**Как сервис проверяет рекомендацию**
+### A worked case in a residential development
 
-У каждого вывода есть источники и версия расчёта. Если проверяющий обнаружит, что две вывески относятся к одной точке, сервис вернёт на пересмотр анализ конкурентов, опыт покупателей и связанные с ними выводы. Измерять маршруты до жилых домов повторно не потребуется.
+We assessed a salt room for families with children in a residential development in Moscow. Customers would book timed sessions, often in packs of ten. My recommendation was to **defer a standalone lease**. The development was densely built, but peak-hour capacity made the required share of local families exceptionally high.
 
-Если меняется число заселённых домов, придётся пересчитать аудиторию и заново оценить район. До проверки изменённых оснований и самой рекомендации новая версия отчёта остаётся у команды.
+Some parents described renewing a pass. Others struggled to complete the sessions. That changed the calculation. A family willing to pay may still leave if it cannot book after school. An older listing also showed a salt room at a nearby children’s pool. We needed to check whether it still operated and whether the two services could share a site.
 
-**Пример работы. Стоит ли арендовать помещение в жилом комплексе**
+![Scenario for a family venue. Of about 1,392 reachable households, 634 would need to buy from this site. At half the market, 1,268 households would have to buy the service.](assets/en/geo.png)
 
-В одном из московских ЖК мы оценивали соляную комнату для семей с детьми. Вывод исследования — открывать отдельную точку здесь слишком рискованно. Даже при плотной застройке бизнесу пришлось бы привлечь почти половину всех семей с детьми, которым удобно добираться до входа.
-
-**Что выяснилось в районе.** По отзывам на Яндекс Картах одни родители продлевали абонемент, другим не удавалось пройти весь курс. Поэтому в расчёте мы разделили спрос и возможность попасть на сеанс в нужный час. У соседнего детского бассейна под прежней вывеской уже была соляная комната. Возникли два вопроса для переговоров — работает ли она сейчас и можно ли разместиться вместе.
-
-На Авито подходящее предложение подтвердить не удалось. На «Альтера Инвест» нашли оборудование с вывозом. Сэкономить на покупке, возможно, удалось бы, но вывоз и монтаж тоже стоят денег. И даже более дешёвое открытие не решало главного вопроса о регулярной загрузке.
-
-| Как проверяли спрос | Что получилось в расчётном сценарии |
+| Assumption | Consequence for break-even |
 | --- | --- |
-| Сколько семей рядом | Из 7 800 квартир считаем заселёнными 85%. Предполагаем, что у 35% семей есть дети и 60% из них удобно добираться. Получаем около 1 392 семей. |
-| Сколько нужно привлечь | Для покрытия расходов нужно 10 828 посещений в год. По два курса из десяти посещений дают минимум 542 семьи. Если 60% запросов приходятся на пиковые часы, при восьми местах потребуется уже 634 семьи из-за отказов в записи. |
-| Какой спрос нужен с учётом конкуренции | Если нам достанется половина покупателей, курсы должны купить 1 268 семей из 1 392. Это 91% доступной аудитории. Таков порог для этой модели. Реальный спрос ещё нужно измерить. |
+| 7,800 apartments, 85% occupied, 35% with children, 60% within convenient reach | About 1,392 potential households |
+| 10,828 visits per year, two ten-visit passes per family | At least 542 families if every booking fits |
+| Eight seats and 60% of requests at peak times | Lost bookings raise the requirement to 634 families |
+| The site captures half of all buyers | 1,268 of 1,392 families would have to buy a pass somewhere, roughly 91% of the reachable audience |
 
-**Решение до вложений.** Рекомендация — отложить аренду и закупку. Сначала проверить платные записи и повторные посещения в удобные для семей часы вместе с действующим семейным центром. Если загрузка подтвердится, можно сравнить экономику совместной и отдельной точки на фактических данных.
+That 91% is a **threshold under the stated assumptions**. Actual demand was still unknown. We could not confirm a suitable listing on Avito. Equipment listed on Altera Invest offered a possible saving, but transport and installation added costs and cheaper equipment would not fill the schedule.
 
-**Что предприниматель получает до подписания договора**
+I would test paid bookings and repeat visits at convenient hours with an existing family center first. Those results would let the founder compare a shared venue with a dedicated site before committing to either.
 
-Здесь я бы продолжил проверять идею соляной комнаты, но отложил бы вложения в отдельное помещение. Для предпринимателя это два разных решения. GeoConsult помогает понять, при каких условиях стоит искать другой адрес, когда менять сам формат и какой риск можно проверить дешевле, чем открывать точку.
+## Byliny
 
-## Былины
+### Can I return to a game without needing a guide?
 
-**Как вернуться в игру без гайда. Что я взял из Marvel Strike Force и «Пути чемпионов»**
+I wanted a casual game I could pick up for 5–15 minutes with heroes I already knew. I also wanted to find out whether that kind of game could support a business without selling an advantage in combat.
 
-Мне хотелось сделать казуальную игру, в которую я сам смогу вернуться после перерыва и за 5–15 минут сыграть знакомыми героями. Заодно проверить, можно ли построить на этом игровой бизнес без продажи преимущества в бою.
+Byliny are traditional Russian epic songs. My game brings their heroes together with characters from folk tales and classic literature. Prince Ivan and Koschei the Deathless can fight on the same side. Each hero brings a set of cards, so choosing a pair gives you a playable deck.
 
-В «Былинах» встречаются герои русских сказок, былин и классической литературы. Ивана‑царевича и Кощея можно взять в одну дружину. Каждый приносит свои карты. Игрок выбирает, с кем отправиться в поход, и сразу получает колоду.
+![The hero collection in the Russian-language prototype](assets/campaign.jpg)
 
-![В коллекции прототипа встречаются герои Тридевятого царства и Былинной Руси.](assets/campaign.jpg)
+### Three games that shaped the design
 
-**Что я взял из трёх игр и от чего отказался**
-
-| Что нравилось в игре | Как это повлияло на «Былины» |
+| What I liked or struggled with | My choice for Byliny |
 | --- | --- |
-| В Marvel Strike Force я растил команду и искал сочетания героев. Новые команды обесценивали старые, а обязательства перед гильдией превращали игру во вторую работу. | Оставил постоянную дружину и совместные приёмы. Для короткой сессии выбрал одиночный поход, в котором игрок сам определяет темп. |
-| В Legends of Runeterra после перерыва приходилось учить целые фракции. Я часто копировал колоду из гайда. В «Пути чемпионов» знакомые карты менялись по ходу забега. | Сборку колоды взяли на себя герои. Усиления игрок подбирает по дороге. В следующий поход можно пойти той же парой и сыграть иначе. |
-| В Slay the Spire маршрут заставляет думать на несколько боёв вперёд. | На карте можно рискнуть здоровьем ради улучшения приёма или обойти дозор и сохранить силы к финалу. |
+| I enjoyed building teams in Marvel Strike Force. New teams made old favorites less useful, and guild commitments felt like a second job. | Keep the roster and team combinations. Let players set their own pace on a solo expedition. |
+| After a break from Legends of Runeterra, I often copied a deck from a guide. In The Path of Champions, familiar cards evolved during a run. | Let players pick heroes to build the deck. Put upgrades along the route, so the same pair can play differently next time. |
+| Slay the Spire made me plan several fights ahead. | Give the route a cost. Risk health for an upgrade or bypass a patrol to save strength for the final encounter. |
 
-![Карта похода в прототипе. На развилке игрок выбирает следующую встречу.](assets/map.jpg)
+![A fork in the expedition route. The player chooses the next encounter.](assets/map.jpg)
 
-**Как устроен бой и что меняется в походе**
+### One hand for two heroes
 
-Два героя и две школы дают общую колоду из 16 карт. В начале боя игрок видит пять и может один раз заменить любые из них. Общая рука заставляет искать связки между героями. У пары из одной сказки сильнее первый одиночный удар, у героев из разных сказок именной приём помогает получить карту напарника.
+Two heroes and two schools share a 16-card deck. Players draw five cards and can replace any of them once. Heroes from the same tale get a stronger opening single-target hit. Cross-story pairs can use a signature move to draw a partner’s card.
 
-Например, в походе Ивана и Волка можно усилить «Стрелу» против отмеченной цели или взять «Серебряный след» и вывести на поле ещё одного бойца. Поход закончится, усиления сбросятся, а герои останутся у игрока.
+With Ivan and the Wolf, I can improve Arrow against a marked target or use Silver Trail to bring in another fighter. Upgrades reset when the run ends. I keep both heroes.
 
-![Поле боя. До хода видно, сколько здоровья потеряет дружина на выбранной позиции.](assets/battle.jpg)
+![The combat preview shows how much health the party would lose at the selected position.](assets/battle.jpg)
 
-**Как устроено производство игры**
+### How a new chapter reaches the player
 
-У проекта один общий план и шесть параллельных направлений. Смысл такого разделения — выпускать новые истории и героев, сохраняя общие правила боя и прогресс игроков.
+I split production into six parallel workflows under one product plan. The constraint is that a new character, item or chapter must work with existing combat rules and saved games.
 
-| Направление | Как работа попадает в игру |
+| Workflow | What it delivers |
 | --- | --- |
-| Геймдизайн и баланс | Правило → сравнение стратегий на одинаковых стартах → ход для проверки в движке |
-| Фабрика контента | Первоисточник и права → сценарий, иллюстрации и тексты → пакет с версией и связями между героями, приёмами и предметами |
-| Разработка | Правила и пакет → сборка → автоматическое прохождение и проверка старых сохранений |
-| Интерфейс | Выбор игрока → предпросмотр → сверка с результатом в игре на телефоне и компьютере |
-| Экономика | Темп выдачи наград и стоимость производства → варианты монетизации и расчёт затрат на выпуск |
-| Аналитика и поддержка | Наблюдения за игроками и обращения → место, где игрок остановился → вопрос для команды, которая может это изменить |
+| Game design and balance | Compare strategies from identical starting positions and give engineering a turn that demonstrates the rule. |
+| Content production | Check sources and rights, then package the script, art, dialogue and links between heroes, moves and items in a versioned release. |
+| Engineering | Integrate the rules and content, run automated playthroughs and open older saves. |
+| Interface | Compare the preview of a player’s choice with the result on mobile and desktop. |
+| Economy | Model reward pacing, production costs and options for funding each release. |
+| Analytics and support | Trace where players stop and bring the issue to the team that can change it. |
 
-**Как работает фабрика контента**
+For a hero, the content team ties each illustration, line of dialogue and ability description to a combat rule. For a chapter, it assembles routes, encounters and rewards. The item editor lets a writer see which hero receives a reward and what changes in the deck.
 
-Для героя команда связывает иллюстрацию, реплики и текст приёма с конкретным правилом боя. Для главы собирает маршрут, встречи и награды. Для предметов есть своя админка. Здесь редактор видит, у кого появится предмет и что изменится в колоде.
+![Item workshop. The catalog is on the left, the editor in the center and the in-game reward on the right. Arrowhead gives Ivan a third Arrow.](assets/workshop.png)
 
-![Мастерская предметов. Слева каталог, в центре редактор, справа награда в игре. «Наконечник» добавляет Ивану третью «Стрелу».](assets/workshop.png)
+The editor controls wording. The game engine calculates effects. Previews run separately from player saves. Engineering validates references and checks compatibility with old saves before replacing a version. The previous package remains available if a check fails.
 
-Редактор меняет название и описание. Эффект рассчитывает игровой движок. Предпросмотр работает отдельно от сохранений игрока. Разработчик получает пакет правок, проверяет связи предметов и приёмов, открывает старое сохранение в новой сборке. Если проверка не проходит, остаётся доступна предыдущая версия.
+### What the prototype can tell me
 
-**Что удалось проверить в прототипе**
+If one pair wins regardless of the choices made, players have little reason to collect a different team. I compared 196 lineups across 32,928 automated runs on the third route. After changing defense and team bonuses, I ran a separate comparison using the same 96 starts for each lineup.
 
-Если одна пара побеждает при любом выборе, собирать разные дружины незачем. В лаборатории баланса я сравнил 196 составов в 32 928 автоматических прохождениях третьей дороги. После изменений в защите и бонусах за состав отдельно повторил сравнение на одинаковых стартах.
+| Wins across 96 matched starts | Before | After |
+| --- | ---: | ---: |
+| Ivan and the Tsar | 3 | 56 |
+| Range across lineups | 3–96 | 25–87 |
 
-| Отдельное сравнение на 96 одинаковых стартах | До | После |
-| --- | --- | --- |
-| Победы Ивана с Царём | 3 | 56 |
-| Победы разных составов, от минимума до максимума | 3–96 | 25–87 |
+The gap between the weakest and strongest lineups narrowed from 93 wins to 62. Several rules changed together, so I cannot attribute the 53 extra wins for Ivan and the Tsar to a single bonus.
 
-У бота разрыв между самым слабым и самым сильным составом сократился с 93 до 62 побед на 96 стартах. Часть дружин всё ещё заметно сильнее других. Меняли сразу несколько правил, поэтому приписать все 53 дополнительные победы одному бонусу нельзя.
+My bet is that players will replay a chapter because a different pairing changes how they approach it. That would give each chapter more playtime for the same production effort. Before committing to regular releases, I need to see whether people come back voluntarily, try another strategy and spend enough on cosmetics to fund new chapters. Automated runs can show that a strategy works. Only players can tell me whether it is worth coming back for.
 
-**От чего зависит экономика игры**
+## Trading Bot
 
-Я рассчитываю, что игрок будет возвращаться за новым способом пройти знакомую главу. Тогда одна глава даст несколько игровых сессий, а команде не придётся производить новую историю к каждому возвращению игрока. Прототип уже позволяет менять тактику за счёт состава и добычи. Автоматические бои показывают, с какими составами можно победить. Желание людей сыграть ещё раз предстоит проверить.
+### What survives the move from crypto to equities?
 
-До вложений в регулярный выпуск глав мне нужны ответы на два вопроса. Возвращаются ли люди по своей инициативе после перерыва и проходят ли главу иначе? Могут ли покупки внешнего оформления героев покрывать затраты на новые выпуски без продажи силы? Если повторную игру обеспечивает только новая глава, экономика будет зависеть от того, сколько стоит и как быстро выходит каждая следующая.
+I built the trading bot for myself. Trading my own account looked like the shortest path to revenue if the system could operate profitably within my risk limits. The goal is autonomous trading based on price and traded volume. I started by testing decisions on live Bitcoin data with virtual positions.
 
-## Трейдбот
+The hardest part is connecting a forecast to an order. The market can reach the target while an entry order is still waiting to fill. I need to reconstruct what the system knew, what it could have executed and exactly where the trade diverged from the plan.
 
-**Зачем я делаю торгового робота для себя**
+![A selected winning simulation on a Sber equity futures contract. The chart follows 1,867 market ticks from order submission through exit.](assets/en/market.png)
 
-Первым пользователем трейдбота я видел себя. Тогда собственная торговля казалась самым простым и коротким путём к первому доходу. Если робот сможет прибыльно торговать на моём счёте в заданных пределах риска, зарабатывать можно будет ещё до того, как у продукта появятся покупатели.
+*One simulated trade from an earlier version, selected to illustrate execution. The equity tests below use the underlying stock.*
 
-Я разрабатываю систему для автономной торговли на основе технического анализа цены и объёма сделок. На биткоине я проверил её на живом потоке с виртуальными позициями. Сейчас адаптирую систему к российскому рынку.
+### Why Bitcoin came first
 
-Самая сложная часть — связать прогноз с исполнением. Цена может пройти весь ожидаемый путь, пока заявка ещё ждёт исполнения. Поэтому я проверяю, какой план робот мог построить в тот момент, что успел исполнить и где ход событий разошёлся с расчётом.
+I could automate BTC/USDT trading on Bybit, and public archives offered enough tick data to test the rules across different market conditions. The replay engine feeds trades in exchange order so the system can use only the information available at each decision.
 
-![Фьючерс на Сбер, 23 сентября 2026 года. На графике 1 867 реальных тиков от подачи виртуальной заявки до выхода. Сделку выбрал из удачных тестов прежней версии.](assets/market.png)
+### From market data to an executable plan
 
-**Почему начал с биткоина**
-
-На старте я мог из России подключиться к автоматизированной торговле BTC/USDT на Bybit. В открытых источниках была достаточно длинная история тиков — отдельных биржевых сделок с ценой и объёмом. На ней можно было измерить, как ведёт себя инструмент в разных фазах рынка, и испытать правила на множестве уже завершившихся движений.
-
-На исторических данных робот получает сделки по одной, в том же порядке, что и на бирже. Так можно восстановить, какой информацией он располагал в момент каждого решения.
-
-**Как связаны анализ, планирование и исполнение**
-
-| Часть системы | Какое решение она готовит |
+| Layer | What it contributes to the decision |
 | --- | --- |
-| Анализ торгов | Собирает объём по ценовым уровням и определяет границы фаз на нескольких интервалах. Один и тот же выход из локального диапазона может оставаться внутри недельного. Система хранит оба масштаба. |
-| Статистика инструмента | На прошлых движениях сопоставляет длительность, амплитуду и объём в сходных фазах. Эти распределения задают ориентиры для оценки нового движения. |
-| Сценарии | Из зон накопленного объёма и границ прошлых движений строится сеть возможных переходов. Для каждого варианта важны и вероятность достижения уровня, и порядок прохождения промежуточных участков. |
-| Планирование | Недельный план задаёт сценарии. Дневной уточняет, какое событие подтвердит вход, сколько ждать, где цель и что отменит сценарий. |
-| Исполнение | На каждом новом событии система сверяет план с состоянием заявки и позиции. Отменённая заявка уже не может открыть позицию, даже если следом прошла нужная цена. |
-| Проверка | По журналу можно воспроизвести поток и найти первое расхождение. Было ли движение в плане, позволял ли план войти и могла ли заявка исполниться вовремя? |
+| Market analysis | Aggregate volume by price and identify phases across time horizons. A short-term breakout can still sit inside a weekly range. |
+| Instrument statistics | Compare the duration, amplitude and volume of similar historical moves. |
+| Scenarios | Connect areas of concentrated volume into possible paths. Track both the likelihood of reaching a level and the order in which the price must cross intermediate levels. |
+| Planning | Set weekly scenarios, then define the daily entry trigger, target, time limit and invalidation condition. |
+| Execution | Reconcile the plan with order and position state on each event. A cancelled order must stay cancelled even if the price later reaches its entry level. |
+| Replay | Find the first divergence. Did the plan cover the move, permit an entry and leave enough time to fill? |
 
-Это целевая архитектура. При разработке я по отдельности проверяю качество разметки, точность плана и возможность его исполнения. Для каждой версии сохраняю настройки и последовательность событий, чтобы сопоставить решение на истории с тем, что произошло на потоке.
+This is the architecture I am working toward. I test market labeling, planning and execution separately. Each version retains its settings and event sequence so I can compare a historical replay with the live stream.
 
-**Как я решаю, какую версию допустить к испытаниям**
+### A better metric was not enough to promote a version
 
-В автоматическом A/B‑тесте обе версии получают одну историю в одном порядке. До запуска я фиксирую критерии приёмки. Система сопоставляет входы и пропущенные движения, долю захваченного движения и просадку. Агент‑критик со знанием теории проверяет по графикам и журналу, каким правилом программа действительно воспользовалась.
+The automated A/B pipeline runs both candidates on the same ordered history. I set acceptance criteria in advance. It compares entries, missed moves, the fraction of a move captured and drawdown. A separate agent versed in the trading theory reviews charts and logs to check which rule the program actually applied.
 
-В одной серии на 90 днях истории я изменил передачу сигнала из анализа в планирование. Покрытие значимых движений входами выросло с 55,3% до 80,6%. Но в разобранных сделках окончательный план по‑прежнему строил старый модуль. Оценка соответствия теории — 8,35 из 10 при пороге 8,5. Версию сохранил для сравнений. Рост покрытия сам по себе не давал оснований передавать новому модулю управление сделками.
+In a 90-day comparison, changing the handoff from analysis to planning raised the share of significant moves with an entry from **55.3% to 80.6%**. But in the trades I examined, the old module still produced the final plan. The new version scored 8.35 out of 10 for adherence to the theory, below the 8.5 threshold. I kept it for comparison and left control of orders with the existing logic.
 
-**Что меняется на российском рынке**
+### What changed across asset classes
 
-При адаптации я переписываю значительную часть кода. У акций свои торговые сессии, аукционы и распределения объёмов и амплитуд. На проверочном отрезке по акциям Сбера недельный порог импульса от биткоина не выделил ни одной из 12 недель. Порог, рассчитанный по истории акции, выделил четыре. Смена инструмента меняет уже то, какие движения увидит робот.
+I’m rewriting much of the code for equities. Trading sessions and auctions give the market a different rhythm. Volume and price movements follow different distributions. A weekly threshold calibrated on Bitcoin detected a qualifying move in **zero of 12 weeks** of Sber stock data. Recalibrating it on the stock’s history identified four. The choice of threshold changed which opportunities the system could even see.
 
-Дальше я проверил 1 477 сопоставимых прогнозов на двух отрезках истории. Вероятность прохода цены через заданный уровень система оценила точнее на обоих. Для последовательности «вход, затем цель раньше стопа» точность на втором отрезке упала. Поэтому я не включил эту оценку в фильтр заявок.
+I then compared 1,477 forecasts across two historical periods. The system got better at estimating whether price would cross a level in both periods. In the second period it got worse at the sequence that matters to a trade — enter first, then reach the target before the stop. I left that estimate out of the order filter.
 
-**Два способа использовать систему**
+### Two ways to use the system
 
-Параллельно с виртуальной торговлей на биткоине я публиковал сигналы в двух каналах — бесплатном и платном. Это позволило ещё во время отладки испытать распространение сигналов и предложить подписку как отдельный продукт. В таком формате решение о сделке принимает человек.
+Alongside Bitcoin paper trading, I published signals through a free channel and a paid one. That let me test distribution and offer subscriptions while the user still made the trading decision.
 
-Для автономной торговли ответственность за исполнение переходит к программе. Проверка на российском рынке показала, где проходит граница. Улучшение прогноза отдельного события пока нельзя переносить на решение о сделке. Поэтому при адаптации я оцениваю точность всего плана и его исполнение в пределах риска, прежде чем доверить системе реальный капитал.
+Autonomous trading gives the program responsibility for execution. Before committing real capital, I want evidence that the full sequence of decisions holds up within the risk limits. Predicting a price level more accurately didn’t tell me whether a trade would reach its target before its stop.
 
 ## Edge Push
 
-**Казуальная игра**
+### A casual game for Android
 
-В детстве я играл в неё на Windows. Свою версию сделал для Android. Это моё первое приложение на этой платформе. AI‑агент зарегистрировал кабинет разработчика, оформил страницу игры в RuStore, отправил сборку и вёл переписку с модерацией до публикации.
+I made my own version of a Windows game I played as a kid. It was my first Android app. An AI agent registered the developer account, prepared the store listing, submitted the build and handled the conversation with reviewers through publication.
 
-[Скачать для Android в RuStore](https://www.rustore.ru/catalog/app/com.edgepush.game)
+[Get Edge Push on RuStore](https://www.rustore.ru/catalog/app/com.edgepush.game)
 
-![Edge Push для Android](assets/edge.png)
+![Edge Push on Android](assets/edge.png)
 
-## Контакты
+## Contact
 
 [Telegram @tywebo](https://t.me/tywebo) · [X @tyweboz](https://x.com/tyweboz)
 
-Все эти проекты я разрабатываю с AI‑агентами через Adaptive Agent Harness. Один из агентов ведёт и это портфолио для GitHub и GitLab. Он обновляет описания и [журнал изменений](CHANGELOG.md). Какие материалы из закрытых проектов публиковать, решаю я.
+I develop all six projects with AI agents using Adaptive Agent Harness. An agent also maintains this portfolio for GitHub and GitLab and updates its [changelog](CHANGELOG.md). I decide what to publish from private projects.
